@@ -28,17 +28,20 @@ export default function Fbody() {
     if (!userData._id) return;
 
     try {
-      const response = await fetch("http://localhost:5000/api/createRoom", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        `${import.meta.env.VITE_BACKEND_URL}/createRoom`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            userOneID: userId,
+            userTwoID: userData._id,
+          }),
+          credentials: "include",
         },
-        body: JSON.stringify({
-          userOneID: userId,
-          userTwoID: userData._id,
-        }),
-        credentials: "include",
-      });
+      );
 
       const data = await response.json();
 
@@ -80,21 +83,25 @@ export default function Fbody() {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/findUser", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        `${import.meta.env.VITE_BACKEND_URL}/findUser`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: searchEmail,
+          }),
+          credentials: "include",
         },
-        body: JSON.stringify({
-          email: searchEmail,
-        }),
-        credentials: "include",
-      });
+      );
 
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.error || "Something went wrong");
+        console.log(data.message);
+        setError(data.message || "Something went wrong" || data.error);
         setData(data.user || {});
         return;
       }
@@ -158,8 +165,11 @@ export default function Fbody() {
       <div className="fResultContainer">
         {loading ? (
           <div className="fResult">
-            <h1 className="fresult">Searching...</h1>
-          </div>
+          <div className="searchingContainer">
+            <h1 className="searchingText">
+              Searching<span className="searchingDots">...</span>
+            </h1>
+          </div></div>
         ) : showResult ? (
           <div className="fResult">
             <div className="resultTitle">
@@ -197,6 +207,7 @@ export default function Fbody() {
           </div>
         ) : error ? (
           <div className="fResult ferror">
+            <X className="X2" onClick={handleReset} />
             <h1 className="fresult">{error}</h1>
           </div>
         ) : null}

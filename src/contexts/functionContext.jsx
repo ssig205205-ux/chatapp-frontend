@@ -9,7 +9,7 @@ export default function FContext({ children }) {
   const alerts = async (e) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/deleteRoom/${e}`,
+        `${import.meta.env.VITE_BACKEND_URL}/deleteRoom/${e}`,
         {
           method: "DELETE",
           headers: {
@@ -19,7 +19,7 @@ export default function FContext({ children }) {
         },
       );
       const userData = await response.json();
-      console.log(userData);
+      // console.log(userData);
       setRefetch(userData);
     } catch (err) {
       console.error(err);
@@ -30,7 +30,7 @@ export default function FContext({ children }) {
   const leaveMember = async (groupId) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/removeMember/${groupId}`,
+        `${import.meta.env.VITE_BACKEND_URL}/removeMember/${groupId}`,
         {
           method: "DELETE",
           headers: {
@@ -40,7 +40,7 @@ export default function FContext({ children }) {
         },
       );
       const userData = await response.json();
-      console.log(userData);
+      // console.log(userData);
       setRefetch(userData);
     } catch (err) {
       console.error(err);
@@ -79,7 +79,7 @@ export default function FContext({ children }) {
   const blockUser = async (blockId) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/block/${blockId}`,
+        `${import.meta.env.VITE_BACKEND_URL}/block/${blockId}`,
         {
           method: "POST",
           headers: {
@@ -89,7 +89,8 @@ export default function FContext({ children }) {
         },
       );
       const userData = await response.json();
-      console.log(userData);
+      // console.log("Response status:", response.status);
+      // console.log(userData);
       setRefetch(userData);
     } catch (err) {
       console.error(err);
@@ -99,7 +100,7 @@ export default function FContext({ children }) {
   const unblockUser = async (blockId) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/unblock/${blockId}`,
+        `${import.meta.env.VITE_BACKEND_URL}/unblock/${blockId}`,
         {
           method: "DELETE",
           headers: {
@@ -109,7 +110,7 @@ export default function FContext({ children }) {
         },
       );
       const userData = await response.json();
-      console.log(userData);
+      // console.log(userData);
       setRefetch(userData);
     } catch (err) {
       console.error(err);

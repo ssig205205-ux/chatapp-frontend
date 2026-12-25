@@ -6,7 +6,6 @@ import { AuthContext } from "../contexts/authContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { QrResult } from "../contexts/qrContext";
 import Avvvatars from "avvvatars-react";
-
 export default function Fbody() {
   const [showResult, setShowResult] = useState(false);
   const [email, setEmail] = useState("");
@@ -14,6 +13,8 @@ export default function Fbody() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [adding, setAdding] = useState(false);
+  
+  
 
   const { groupId } = useParams();
   const { user } = useContext(AuthContext);
@@ -35,7 +36,7 @@ export default function Fbody() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/addGroupMember",
+        `${import.meta.env.VITE_BACKEND_URL}/addGroupMember`,
         {
           method: "POST",
           headers: {
@@ -53,10 +54,9 @@ export default function Fbody() {
 
       if (!response.ok) {
         setShowResult(false);
-        throw new Error(data.message);
-
-        
+        throw new Error(data.message);  
       }
+      
 
       navigate(-1);
     } catch (error) {
@@ -86,7 +86,7 @@ export default function Fbody() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/findUser",
+        `${import.meta.env.VITE_BACKEND_URL}/findUser`,
         {
           method: "POST",
           headers: {

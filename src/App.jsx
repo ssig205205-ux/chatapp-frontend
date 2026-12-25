@@ -1,5 +1,5 @@
 import { MainPage } from "./mainPage";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import ChatPages from "./ChatPages";
 import Friend_Finder from "./friendFinder";
 import { Singup, Login } from "./Singup&Login";
@@ -19,14 +19,15 @@ import QrPage from "./qrPage";
 
 import BottomNav from "./components/navBar";
 
+
 export default function App() {
-  const { setUser } = useContext(AuthContext);
+  const { user,setUser } = useContext(AuthContext);
   const { setOnlineUser } = useContext(userOnline);
   const { currentRoute } = useContext(routeContext);
-
+  
   useEffect(() => {
     const fetchuser = async () => {
-      const response = await fetch("http://localhost:5000/api/me", {
+      const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/me`, {
         credentials: "include",
       });
       const userData = await response.json();
@@ -37,7 +38,7 @@ export default function App() {
     socket.connect();
 
     const handleOnlineStatus = (data) => {
-      console.log("status", data);
+      // console.log("status", data);
 
       setOnlineUser((prev) => {
         if (prev.some((u) => u.userID === data.userID)) {
@@ -48,7 +49,7 @@ export default function App() {
       });
     };
     const handleOnlineFriend = (data) => {
-      console.log("friend Online", data);
+      // console.log("friend Online", data);
 
       setOnlineUser(data);
     };
@@ -75,7 +76,7 @@ export default function App() {
 
   return (
     <>
-      <BrowserRouter>
+      
         <RouteTracker />
         <Routes>
           <Route path="/" element={<MainPage />} />
@@ -94,7 +95,7 @@ export default function App() {
           <Route path="/Scanner" element={<QrScanner />} />
         </Routes>
         {currentRoute && <BottomNav />}
-      </BrowserRouter>
+      
     </>
   );
 }

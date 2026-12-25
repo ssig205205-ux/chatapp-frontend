@@ -4,6 +4,7 @@ import { AuthContext } from "../contexts/authContext";
 import { userOnline } from "../contexts/onlineContext";
 import { socket } from "../socket";
 import { funcitons } from "../contexts/functionContext";
+import ChatPageLoading from "./chatpageloading";
 
 export default function RoomContainer() {
   const { user } = useContext(AuthContext);
@@ -15,42 +16,50 @@ export default function RoomContainer() {
   const { getLocalStorage } = useContext(funcitons);
   const [refetch2, setReFetch2] = useState(0);
   const [blockRoom, setBlockRoom] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   // Use optional chaining to safely access the user name
   useEffect(() => {
-    console.log("User ID:", user?.user?._id); // Log the user ID
+    // console.log("User ID:", user?.user?._id); // Log the user ID
     const fetchRoom = async () => {
-      const response = await fetch(`http://localhost:5000/api/findRooms`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        `${import.meta.env.VITE_BACKEND_URL}/findRooms`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ userId }),
+          credentials: "include",
         },
-        body: JSON.stringify({ userId }),
-        credentials: "include",
-      });
+      );
       const userData = await response.json();
+      setLoading(false);
       setRoom(userData);
     };
 
     fetchRoom();
 
     const fetchBlock = async () => {
-      const response = await fetch(`http://localhost:5000/api/blockList`, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        `${import.meta.env.VITE_BACKEND_URL}/blockList`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
         },
-        credentials: "include",
-      });
+      );
       const data = await response.json();
       setBlockRoom(data);
     };
     fetchBlock();
-    console.log("blockRoom", blockRoom);
+    // console.log("blockRoom", blockRoom);
 
     const handleRoomUpdate = (room) => {
       fetchRoom();
-      console.log("room update:", room);
+      // console.log("room update:", room);
     };
 
     socket.on("room-update", handleRoomUpdate);
@@ -69,7 +78,7 @@ export default function RoomContainer() {
   }, [user, reFetch, refetch2]);
 
   const pinnedRoom = getLocalStorage("pinnedRoom") || [];
-  console.log("pinnedRoom:", pinnedRoom);
+  // console.log("pinnedRoom:", pinnedRoom);
   const array = [...room];
   const pinnedRoomData = [];
   for (let i = 0; i < pinnedRoom.length; i++) {
@@ -85,7 +94,7 @@ export default function RoomContainer() {
   if (pinnedRoomData.length > 0) {
     array2.unshift(...pinnedRoomData);
   }
-  console.log("pinnedRoomData:", array2);
+  // console.log("pinnedRoomData:", array2);
 
   const namespilter = array2.map((e, index) => {
     const names = e.roomName.split("&");
@@ -116,8 +125,8 @@ export default function RoomContainer() {
     };
   });
 
-  console.log("namespilter:", namespilter);
-  console.log("onlineUser", onlineUser);
+  // console.log("namespilter:", namespilter);
+  // console.log("onlineUser", onlineUser);
 
   for (let i = 0; i < namespilter.length; i++) {
     namespilter[i].isOnline = "offline";
@@ -130,13 +139,24 @@ export default function RoomContainer() {
     }
   }
 
-  console.log("namespillter", namespilter);
-  console.log("onlineUserAll", onlineUser);
-  console.log("context user", onlineUser);
+  // console.log("namespillter", namespilter);
+  // console.log("onlineUserAll", onlineUser);
+  // console.log("context user", onlineUser);
 
   return (
-    <>
-      <h1 className="Title2">Rooms</h1>
+  <>
+    <h1 className="Title2">Rooms</h1>
+
+    {loading ? (
+      <div className="loadingDiv">
+        <ChatPageLoading />
+      </div>
+    ) : namespilter.length === 0 ? (
+      <div className="emptyRooms">
+        <h3>No conversations yet</h3>
+        <p>Start a conversation with your friends!</p>
+      </div>
+    ) : (
       <div className="roomContainer">
         {namespilter.map((e) => (
           <ChatBox
@@ -153,6 +173,6 @@ export default function RoomContainer() {
           />
         ))}
       </div>
-    </>
-  );
-}
+    )}
+  </>
+)};

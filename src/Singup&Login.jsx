@@ -4,28 +4,32 @@ import { useState } from "react";
 import { useContext } from "react";
 import { AuthContext } from "./contexts/authContext";
 
-const apiUrl = "http://localhost:5000/api/"; // Replace with your actual API URL
+const apiUrl = `${import.meta.env.VITE_BACKEND_URL}`; // Replace with your actual API URL
 
 export function Singup() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setconfirmPassword] = useState("");
+  const [error, setError] = useState("");
   const nevigate = useNavigate();
- 
 
   const handleNameChange = (e) => {
     setName(e.target.value);
+    setError("");
   };
 
   const handleEmailChange = (e) => {
     setEmail(e.target.value);
+    setError("");
   };
   const handlePasswordChange = (e) => {
     setPassword(e.target.value);
+    setError("");
   };
   const handleConfirmPasswordChange = (e) => {
     setconfirmPassword(e.target.value);
+    setError("");
   };
 
   const handleSubmit = async (e) => {
@@ -36,7 +40,7 @@ export function Singup() {
     }
     const data = { name, email, password };
     try {
-      const response = await fetch(`${apiUrl}signup`, {
+      const response = await fetch(`${apiUrl}/signup`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -47,10 +51,16 @@ export function Singup() {
       if (response.ok) {
         nevigate("/Login");
       } else {
-        alert(result.error);
+        // alert(result.error);
+        setError(result.error || "something went wrong");
+        setName("");
+        setEmail("");
+        setPassword("");
+        setconfirmPassword("");
       }
     } catch (error) {
       console.error("Error during signup:", error);
+
       alert("An error occurred during signup.");
     }
   };
@@ -119,6 +129,7 @@ export function Singup() {
             Singup
           </button>
         </form>
+        {error && <div className="errorBox">{error}</div>}
 
         <p className="footer">
           Already have an account?
@@ -135,7 +146,8 @@ export function Login() {
   const nevigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const { setUser,getMe } = useContext(AuthContext); // Access setUser from AuthContext
+  const { setUser, getMe } = useContext(AuthContext); // Access setUser from AuthContext
+  const [error, setError] = useState("");
 
   const handleEmailChange = (e) => {
     setEmail(e.target.value);
@@ -147,12 +159,12 @@ export function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!email || !password) {
-      alert("Please fill all fields");
+      setError("Please fill all the Field");
       return;
     }
     const data = { email, password };
     try {
-      const response = await fetch(`${apiUrl}login`, {
+      const response = await fetch(`${apiUrl}/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -160,18 +172,20 @@ export function Login() {
         credentials: "include", // Include cookies in the request
         body: JSON.stringify(data),
       });
+      const result = await response.json();
       if (!response.ok) {
-        alert("Login failed");
+        setError(result.error || "Login failed");
         return;
       }
-      const result = await response.json();
+
       console.log(result);
       setUser(result.user);
       getMe(); // Fetch the user data after login
-      nevigate("/") // Update the user state in the context
-    } catch (error) {
-      console.error("Error:", error);
-      alert("An error occurred during login");
+      nevigate("/"); // Update the user state in the context
+    } catch (err) {
+      console.error("Error:", err);
+      setError(err);
+      // alert("An error occurred during login");
     }
   };
 
@@ -227,6 +241,7 @@ export function Login() {
           </button>
         </form>
 
+        {error && <div className="errorBox">{error}</div>}
         <p className="footer">
           Don’t have an account?
           <Link to="/SignUp">

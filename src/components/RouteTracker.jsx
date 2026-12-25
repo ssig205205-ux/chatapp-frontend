@@ -13,7 +13,7 @@ export default function RouteTracker() {
       location.pathname === "/Group" ||
       location.pathname === "/Profile"
     ) {
-      console.log("Route changed:", location.pathname);
+      // console.log("Route changed:", location.pathname);
       setCurrentRoute(true);
     } else {
       setCurrentRoute(false);

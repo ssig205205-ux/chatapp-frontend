@@ -10,7 +10,7 @@ export default function QrPage(){
     const { user } = useContext(AuthContext);
   
     const email = user?.user?.email; 
-    console.log(email);
+    // console.log(email);
     return(
         <>
         <section id="qr">

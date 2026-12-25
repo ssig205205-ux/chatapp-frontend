@@ -5,18 +5,25 @@ import { useLocation } from "react-router-dom";
 import { funcitons } from "../contexts/functionContext";
 import { useContext } from "react";
 import { useParams } from "react-router-dom";
-export default function ChatHeader({ user2Name, isOnline, error,otherUserId, groupId }) {
+import Avvvatars from "avvvatars-react";
+export default function ChatHeader({
+  user2Name,
+  isOnline,
+  error,
+  otherUserId,
+  groupId,
+}) {
   const [showToolBar, SetSTB] = useState(false);
   const popupRef = useRef(null);
   const nevigate = useNavigate();
-  const {alerts, leaveMember, blockUser, unblockUser} = useContext(funcitons);
-   const { roomId } = useParams();
+  const { alerts, leaveMember, blockUser, unblockUser } = useContext(funcitons);
+  const { roomId } = useParams();
   const [status, setStatus] = useState("");
-   const location = useLocation();
-   const isblock = error === "You have blocked this user";
+  const location = useLocation();
+  const isblock = error === "You have blocked this user";
 
   useEffect(() => {
-    console.log("isonline check", isOnline);
+    // console.log("isonline check", isOnline);
     if (isOnline === "group") {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setStatus("");
@@ -24,20 +31,19 @@ export default function ChatHeader({ user2Name, isOnline, error,otherUserId, gro
       console.log("User is online");
       setStatus("🟢online");
     } else if (isOnline === undefined) {
-      console.log("User is offline");
+      // console.log("User is offline");
       setStatus("🔴offline");
     }
   }, [isOnline]);
- const handleBack = () => {
-  
-  if (location.state?.from == "/") {
-    nevigate("/");
-  } else if (location.state?.from == "/Group") {
-    nevigate("/Group");
-  } else {
-    nevigate(-1);
-  }
-};
+  const handleBack = () => {
+    if (location.state?.from == "/") {
+      nevigate("/");
+    } else if (location.state?.from == "/Group") {
+      nevigate("/Group");
+    } else {
+      nevigate(-1);
+    }
+  };
 
   useEffect(() => {
     function handleClickOutside(e) {
@@ -52,34 +58,33 @@ export default function ChatHeader({ user2Name, isOnline, error,otherUserId, gro
   }, []);
 
   const handleDeleteChat = () => {
-    if(confirm("Are you sure you want to delete this chat?")) {
+    if (confirm("Are you sure you want to delete this chat?")) {
       alerts(roomId);
       nevigate("/");
     }
-  
-  }
+  };
 
   const handleLeaveGroup = () => {
-    if(confirm("Are you sure you want to leave this group?")) {
+    if (confirm("Are you sure you want to leave this group?")) {
       leaveMember(roomId);
       nevigate("/Group");
     }
-  }
+  };
 
-  const handleAddMember = ()=>{
+  const handleAddMember = () => {
     nevigate(`/addMember/${groupId}`);
-  }
+  };
 
- const handleBlockUser = () => {
+  const handleBlockUser = async () => {
     if (isblock) {
       if (confirm("Are you sure you want to unblock this user?")) {
-        unblockUser(otherUserId);
+        await unblockUser(otherUserId);
         SetSTB(false);
         window.location.reload(); // Refresh the page to update the UI
       }
     } else {
       if (confirm("Are you sure you want to block this user?")) {
-        blockUser(otherUserId);
+        await blockUser(otherUserId);
         SetSTB(false);
         window.location.reload(); // Refresh the page to update the UI
       }
@@ -91,11 +96,10 @@ export default function ChatHeader({ user2Name, isOnline, error,otherUserId, gro
       <div className="chatBoxheader">
         <div className="chatBoxContent">
           <ArrowLeft onClick={handleBack} />
-          <img
-            src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png"
-            alt="Logo"
-            className="IconImg"
-          />
+          <div className="avatar outer2">
+            <Avvvatars value={user2Name} size={40} />
+          </div>
+
           <div className="chatBoxText">
             <h1>{user2Name}</h1>
             <p>{status}</p>
@@ -121,15 +125,20 @@ export default function ChatHeader({ user2Name, isOnline, error,otherUserId, gro
                   <button className="popUpBt" onClick={handleLeaveGroup}>
                     Leave Group
                   </button>
-                  <button className="popUpBt" onClick={handleAddMember}>Add Member</button>
+                  <button className="popUpBt" onClick={handleAddMember}>
+                    Add Member
+                  </button>
                 </>
               ) : (
                 <>
-                <button className="popUpBt" onClick={handleDeleteChat}>Delete Chat</button>
-                 <button className="popUpBt" onClick={handleBlockUser}>
-                  {isblock ? "Unblock" : "Block"}
-                 </button>
-              </>)}
+                  <button className="popUpBt" onClick={handleDeleteChat}>
+                    Delete Chat
+                  </button>
+                  <button className="popUpBt" onClick={handleBlockUser}>
+                    {isblock ? "Unblock" : "Block"}
+                  </button>
+                </>
+              )}
             </div>
           )}
         </div>

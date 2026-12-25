@@ -30,7 +30,7 @@ export default function Gbody() {
     e.preventDefault();
     console.log(groupName, memberlist);
     try {
-      const response = await fetch("http://localhost:5000/api/createGroup", {
+      const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/createGroup`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -58,7 +58,7 @@ export default function Gbody() {
   useEffect(() => {
     const fetchRoom = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/findFriends", {
+        const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/findFriends`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",

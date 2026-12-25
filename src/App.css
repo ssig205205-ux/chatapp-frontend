@@ -5,7 +5,7 @@ body {
   font-family: Arial, sans-serif;
 }
 
-* {
+*{
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -376,7 +376,7 @@ body {
   width: 70vw;
   min-height: 40px;
   max-height: 150px;
-
+  position: relative;
   padding: 10px 14px;
 
   border: none;
@@ -743,6 +743,14 @@ hr {
 .X {
   margin-top: 10px;
   width: 25px;
+}
+
+
+
+.X2{
+  position:absolute;
+  top: 10px;
+  right: 15px;
 }
 
 /*  */
@@ -1127,4 +1135,235 @@ hr {
   background-color: #f0880a;
   border-radius: 50%;
   object-fit: cover;
+}
+
+.outer2{
+   width: 44px;
+  height: 44px;
+}
+
+/* loading screen */
+
+.chatter-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: #FFE889;
+  gap: 12px;
+}
+
+.loading-logo {
+  width: 90px;
+  height: 90px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #292929;
+  background: #FFDB35;
+  border: 2px solid #292929;
+  border-radius: 28px;
+
+  animation: logo-bounce 2s ease-in-out infinite;
+}
+
+.chatter-loading h1 {
+  color: #292929;
+  font-size: 34px;
+  font-weight: 800;
+  margin: 8px 0 0;
+}
+
+.chatter-loading p {
+  color: #776A36;
+  font-size: 14px;
+  margin: 0;
+}
+
+.loading-dots {
+  display: flex;
+  gap: 7px;
+  margin-top: 20px;
+}
+
+.loading-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #D5A900;
+  animation: dot-bounce 1s infinite ease-in-out;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: .15s;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: .3s;
+}
+
+@keyframes dot-bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: .5;
+  }
+  30% {
+    transform: translateY(-7px);
+    opacity: 1;
+  }
+}
+
+@keyframes logo-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.loadingDiv{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 120px;
+}
+.chat-loader {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+}
+
+.loader-icon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.loader-icon span {
+  width: 10px;
+  height: 10px;
+  background: #ffcc00;
+  border-radius: 50%;
+  animation: chatter-bounce 0.8s ease-in-out infinite;
+}
+
+.loader-icon span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.loader-icon span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.chat-loader h3 {
+  margin: 0;
+  color: #D5A900;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.chat-loader p {
+  margin-top: 8px;
+  color: hsl(48, 85%, 68%);
+  font-size: 13px;
+}
+
+.Div2{
+  margin-top: 200px;
+}
+
+.msg p{
+  color:hsl(48, 95%, 15%) ;
+}
+
+@keyframes chatter-bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+
+  30% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+.searchingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 70px;
+}
+
+.searchingText {
+  font-size: 16px;
+  font-weight: 500;
+  color: #f5c103;
+}
+
+.searchingDots {
+  display: inline-block;
+  width: 20px;
+  overflow: hidden;
+  vertical-align: bottom;
+  animation: searchingAnimation 1.2s steps(4, end) infinite;
+}
+
+@keyframes searchingAnimation {
+  from { width: 0; }
+  to { width: 20px; }
+}
+
+.errorBox {
+  padding: 12px 16px;
+  margin: 10px 0;
+  background: #fff1f0;
+  color: #c0392b;
+  border: 1px solid #e6a09a;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: errorFade 0.3s ease;
+}
+
+@keyframes errorFade {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.emptyRooms {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 15px;
+  text-align: center;
+  color: #888;
+}
+
+.emptyRooms h3 {
+  color: #ccc;
+  margin-bottom: 8px;
+}
+
+.emptyRooms p {
+  font-size: 14px;
 }

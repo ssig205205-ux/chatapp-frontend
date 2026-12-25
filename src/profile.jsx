@@ -16,7 +16,7 @@ export default function Profile() {
     const handleLogout = async () => {
       if(confirm("Are you sure you want to logout?")) {
       try {
-        const response = await fetch("http://localhost:5000/api/Logout", {
+        const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/Logout`, {
           method: "POST",
           credentials: "include"
         });

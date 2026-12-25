@@ -3,16 +3,18 @@ import { useEffect, useState } from "react";
 import { socket } from "../socket";
 import { funcitons } from "../contexts/functionContext";
 import { useContext } from "react";
+import ChatPageLoading from "./chatpageloading";
 
 export default function GroupContainer() {
   const [group, setGroup] = useState([]);
   const { reFetch, getLocalStorage } = useContext(funcitons);
   const [refetch2, setReFetch2] = useState(0);
+  const [loading,setLoading] = useState(true);
 
   useEffect(() => {
     const fetchRoom = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/findGroups", {
+        const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/findGroups`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
@@ -21,6 +23,7 @@ export default function GroupContainer() {
         });
 
         const userData = await response.json();
+        setLoading(false);
         setGroup(userData);
       } catch (err) {
         console.error(err);
@@ -32,7 +35,7 @@ export default function GroupContainer() {
 
     // Listen for updates
     const handleGroupUpdate = (data) => {
-      console.log("group-update:", data);
+      // console.log("group-update:", data);
       fetchRoom(); // Refresh the group list
     };
 
@@ -62,9 +65,19 @@ export default function GroupContainer() {
   }
 
   return (
-    <>
-      <h1 className="Title2">Groups</h1>
+  <>
+    <h1 className="Title2">Groups</h1>
 
+    {loading ? (
+      <div className="loadingDiv">
+        <ChatPageLoading />
+      </div>
+    ) : array2.length === 0 ? (
+      <div className="emptyRooms">
+        <h3>No groups yet</h3>
+        <p>Create or join a group to start chatting!</p>
+      </div>
+    ) : (
       <div className="roomContainer">
         {array2.map((room) => (
           <ChatBox
@@ -78,7 +91,7 @@ export default function GroupContainer() {
             refetch2={refetch2}
             pinned={
               pinnedGroupData.find(
-                (pinnedGroup) => pinnedGroup._id === room._id,
+                (pinnedGroup) => pinnedGroup._id === room._id
               )
                 ? "pinned"
                 : "unpinned"
@@ -86,6 +99,6 @@ export default function GroupContainer() {
           />
         ))}
       </div>
-    </>
-  );
-}
+    )}
+  </>
+)};

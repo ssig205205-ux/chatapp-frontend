@@ -6,6 +6,7 @@ import { useEffect, useState, useContext, useRef } from "react";
 import { AuthContext } from "./contexts/authContext";
 import { userOnline } from "./contexts/onlineContext";
 import { socket } from "./socket";
+import MessagePageLoading from "./components/loadingMessage.";
 
 export default function ChatPages() {
   const { user2Name, roomId, otherUserId } = useParams();
@@ -14,9 +15,10 @@ export default function ChatPages() {
   const { onlineUser } = useContext(userOnline);
   const [messageData, setMessageData] = useState("");
   const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   const id = user?.user?._id;
-  console.log("ChatPages user ID:", id);
+  // console.log("ChatPages user ID:", id);
 
   const containerRef = useRef(null);
 
@@ -25,7 +27,7 @@ export default function ChatPages() {
     const fetchMessages = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/getMessages/${roomId}`,
+          `${import.meta.env.VITE_BACKEND_URL}/getMessages/${roomId}`,
           {
             credentials: "include",
           },
@@ -33,25 +35,28 @@ export default function ChatPages() {
         if (!response.ok && response.status === 403) {
           const errorData = await response.json();
           setError(errorData.error || "Access denied");
+          setLoading(false)
           return;
         }
         const data = await response.json();
-        console.log("Fetched messages:", data);
+        // console.log("Fetched messages:", data);
+        setLoading(false);
         setMessages(data);
         setError(null); // Clear any previous errors on successful fetch
       } catch (err) {
-        console.error(err);
+        // console.error(err);
         console.log("Error fetching messages:", err);
       }
     };
 
+   
     fetchMessages();
 
     // Join the room
     socket.emit("joinRoom", roomId);
 
     const handleReceiveMessage = (data) => {
-      console.log("Received:", data);
+      // console.log("Received:", data);
 
       // Ignore messages from other rooms (optional but recommended)
       if (data.roomId !== roomId) return;
@@ -70,11 +75,11 @@ export default function ChatPages() {
   }, [roomId]);
 
   useEffect(() => {
-    console.log({
-      messageData,
-      id,
-      roomId,
-    });
+  //   console.log({
+  //     messageData,
+  //     id,
+  //     roomId,
+  //   });
 
     socket.emit("send-message", {
       roomId: roomId,
@@ -92,7 +97,7 @@ export default function ChatPages() {
     }
   }, [messages]);
 
-  console.log(typeof otherUserId, "otherUserid");
+  // console.log(typeof otherUserId, "otherUserid");
 
   const [state, setState] = useState(null);
 
@@ -106,6 +111,8 @@ export default function ChatPages() {
     }
   }, [otherUserId, onlineUser]);
 
+  
+
   return (
     <div className="chatBoxBackground">
       <ChatHeader
@@ -117,28 +124,34 @@ export default function ChatPages() {
       />
 
       <div className="msgContainer" ref={containerRef}>
-        <div className="msgList">
-          {messages.length > 0 ? (
-            messages.map((msg, index) => (
-              <MsgPart
-                key={msg._id || index}
-                sender={msg.senderId}
-                message={msg.massage}
-                senderName={msg.senderName}
-              />
-            ))
-          ) : error ? (
-            <div className="emptyChat">
-              <h3>{error}</h3>
-              <p>Unblock To Send Message!</p>
-            </div>
-          ) : (
-            <div className="emptyChat">
-              <h3>No messages yet</h3>
-              <p>Start a conversation and say hello!</p>
-            </div>
-          )}
-        </div>
+        {loading ? (
+          <div className="loadingDiv Div2">
+            <MessagePageLoading />
+          </div>
+        ) : (
+          <div className="msgList">
+            {messages.length > 0 ? (
+              messages.map((msg, index) => (
+                <MsgPart
+                  key={msg._id || index}
+                  sender={msg.senderId}
+                  message={msg.massage}
+                  senderName={msg.senderName}
+                />
+              ))
+            ) : error ? (
+              <div className="emptyChat">
+                <h3>{error}</h3>
+                <p>Unblock To Send Message!</p>
+              </div>
+            ) : (
+              <div className="emptyChat">
+                <h3>No messages yet</h3>
+                <p>Start a conversation and say hello!</p>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       <MsgSender
