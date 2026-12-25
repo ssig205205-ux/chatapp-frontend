@@ -289,7 +289,7 @@ body {
   overflow-y: auto;
   position: relative;
   display: flex;
-  height: calc(100vh - 120px); /* header + sender height */
+  height: calc(100dvh - 120px); /* header + sender height */
   flex-direction: column;
   margin: 0 10px;
   padding: 10px 0;
