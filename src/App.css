@@ -89,14 +89,15 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 90%;
+  width: 90dvw;
+  min-height: 65px;
   height: 65px;
   border: 1px solid #ccc;
   border-radius: 10px;
   margin-bottom: 2px;
-  overflow: hidden;
   padding: 5px;
   position: relative;
+  overflow: hidden;
 }
 
 .pin {
@@ -124,8 +125,22 @@ body {
   justify-content: flex-start;
   margin-left: 10px;
   gap: 10px;
+  flex: 1;
+  min-width: 0;
 }
 
+.chatBoxText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.chatBoxText h1,
+.chatBoxText p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .chatBoxContent h1 {
   margin: 0;
   font-size: 18px;
@@ -140,6 +155,11 @@ body {
 .moreBt {
   background-color: transparent;
   border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 25px;
+  min-height: 25px;
 }
 
 .moreBt:hover {
@@ -149,7 +169,10 @@ body {
 .btContainer {
   position: relative;
   padding: 10px;
+  flex-shrink: 0;
+  z-index: 2;
 }
+
 
 .toolBar {
   background-color: rgba(255, 255, 255, 0.205);
